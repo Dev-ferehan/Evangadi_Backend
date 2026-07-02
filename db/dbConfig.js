@@ -1,8 +1,5 @@
 
 const express = require('express');
-
-
-
 const app = express();
 const mysql=require('mysql2')
 const dbconnection=mysql.createPool({
@@ -18,8 +15,8 @@ app.get('/test-db', (req, res) => {
     dbconnection.execute("SELECT 'Connection Successful!' AS message", (err, result) => {
         if (err) {
             console.error(err);
-            // ስህተት ካለ ለብሮውዘሩ በ HTML ወይም JSON መልክ መመለስ
-            return res.status(500).send(`<h1>የዴታቤዝ ስህተት አጋጥሟል!</h1><p>${err.message}</p>`);
+      
+            // return res.status(500).send(`<h1>የዴታቤዝ ስህተት አጋጥሟል!</h1><p>${err.message}</p>`);
         } else {
             console.log(result);
         
